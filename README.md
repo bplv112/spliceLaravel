@@ -85,9 +85,41 @@ php artisan key:generate
 # Run migrations
 php artisan migrate
 
-# Seed the database with categories
-php artisan db:seed --class=FeedbackCategorySeeder
+# Import all sample data (categories, users, feedback, and comments)
+php artisan db:seed
 ```
+
+**Available Seeders:**
+- `FeedbackCategorySeeder` - Creates 6 default feedback categories
+- `UserSeeder` - Creates 8 sample users with credentials
+- `FeedbackSeeder` - Creates 12 sample feedback items
+- `CommentSeeder` - Creates 24 sample comments with mentions and replies
+
+**Individual Seeder Options:**
+```bash
+# Seed only categories
+php artisan db:seed --class=FeedbackCategorySeeder
+
+# Seed only users
+php artisan db:seed --class=UserSeeder
+
+# Seed only feedback items
+php artisan db:seed --class=FeedbackSeeder
+
+# Seed only comments
+php artisan db:seed --class=CommentSeeder
+```
+
+**Sample User Credentials:**
+After running the seeders, you can login with any of these accounts:
+- `john.smith@example.com` / `password123`
+- `jane.doe@example.com` / `password123`
+- `mike.wilson@example.com` / `password123`
+- `sarah.johnson@example.com` / `password123`
+- `david.brown@example.com` / `password123`
+- `emma.davis@example.com` / `password123`
+- `alex.taylor@example.com` / `password123`
+- `lisa.anderson@example.com` / `password123`
 
 ### Step 5: Start the Development Server
 ```bash
@@ -196,6 +228,30 @@ The application is fully responsive and works on:
 - Mobile phones
 - All modern browsers
 
+## Sample Data
+
+The application comes with comprehensive sample data to demonstrate all features:
+
+### Categories (6 items)
+- **Bug Report** - Report software bugs and issues
+- **Feature Request** - Suggest new features and improvements
+- **Improvement** - General improvement suggestions
+- **UI/UX** - User interface and experience feedback
+- **Performance** - Performance-related feedback
+- **Documentation** - Documentation and help requests
+
+### Users (8 accounts)
+Sample users with different roles and names for testing mentions and collaboration.
+
+### Feedback Items (12 items)
+Diverse feedback across all categories with different statuses to demonstrate the full workflow.
+
+### Comments (24 items)
+- Rich text formatting examples
+- User mentions and replies
+- Nested comment threads
+- Various discussion scenarios
+
 ## Security Features
 
 - **Laravel Sanctum** for secure API authentication
@@ -205,22 +261,3 @@ The application is fully responsive and works on:
 - **XSS protection** through proper output escaping
 - **Authorization** - users can only edit their own feedback and comments
 
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## License
-
-This project is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-
-## Support
-
-For support, please open an issue in the GitHub repository or contact the development team.
-
----
-
-**Built with ❤️ using Laravel and Vue.js**
